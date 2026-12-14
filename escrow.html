@@ -5,7 +5,7 @@
 <h1>Two approvals, one lockbox</h1>
 <p>Suppose a buyer and a seller both approve a transaction. A week later they disagree about who approved first. What could the service tell them?</p>
 <h2>Two paths to the same state</h2>
-<p>In the Escrow prototype, the <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/HEAD/src/routes/buyer.rs">buyer handler</a> sets <code>buyer_signed</code>. The <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/HEAD/src/routes/seller.rs">seller handler</a> sets <code>seller_signed</code>. Once both flags are true, the status becomes <code>UNLOCKED</code>.</p>
+<p>In the Escrow prototype, the <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/4072f029a185e6261afb01c43573605fa6369ed2/src/routes/buyer.rs">buyer handler</a> sets <code>buyer_signed</code>. The <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/4072f029a185e6261afb01c43573605fa6369ed2/src/routes/seller.rs">seller handler</a> sets <code>seller_signed</code>. Once both flags are true, the status becomes <code>UNLOCKED</code>.</p>
 <p>Buyer first, then seller, ends at <code>(true, true)</code>. Seller first, then buyer, ends at exactly the same pair. Even if we saved that snapshot forever, the order would be lost.</p>
 <h2>What to keep</h2>
 <p>For an audit trail, I’d store each accepted approval with a lockbox ID, the authenticated actor’s reference, their role, a server timestamp and a sequence number. A timestamp helps a person understand when something happened. A sequence number settles the order when two timestamps tie.</p>
@@ -13,4 +13,4 @@
 <h2>A test worth keeping</h2>
 <p>Run both approval orders on separate sample lockboxes. Expect both to unlock. Replay the recorded events for each and check that the two histories preserve their different first actors. Repeat an approval and check that the number of accepted events stays at two.</p>
 <p>This is a design review of the in-memory prototype. The durable event log and replay test are proposed work.</p>
-</article></main></html>
+<p><strong>Update, 14 December 2026.</strong> The <a href="https://github.com/Dhruv-n-krishn/ESCROW/commit/7211c76">SQLite version</a> now records ordered approvals. The <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/5ac4a45/tests/api.py">API tests</a> check both orders after restart. The demo records which role token was used, without verifying the person behind it.</p></article></main></html>
