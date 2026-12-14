@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two approvals, one lockbox · Dhruv Krishn</title><link rel="stylesheet" href="style.css">
+<nav><a href="./"><b>DK /</b> Dhruv Krishn</a><a href="./#notes">All writing</a></nav>
+<main><article><small>RUST / 14 DEC 2026</small>
+<h1>Two approvals, one lockbox</h1>
+<p>Suppose a buyer and a seller both approve a transaction. A week later they disagree about who approved first. What could the service tell them?</p>
+<h2>Two paths to the same state</h2>
+<p>In the Escrow prototype, the <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/HEAD/src/routes/buyer.rs">buyer handler</a> sets <code>buyer_signed</code>. The <a href="https://github.com/Dhruv-n-krishn/ESCROW/blob/HEAD/src/routes/seller.rs">seller handler</a> sets <code>seller_signed</code>. Once both flags are true, the status becomes <code>UNLOCKED</code>.</p>
+<p>Buyer first, then seller, ends at <code>(true, true)</code>. Seller first, then buyer, ends at exactly the same pair. Even if we saved that snapshot forever, the order would be lost.</p>
+<h2>What to keep</h2>
+<p>For an audit trail, I’d store each accepted approval with a lockbox ID, the authenticated actor’s reference, their role, a server timestamp and a sequence number. A timestamp helps a person understand when something happened. A sequence number settles the order when two timestamps tie.</p>
+<p>The state change and its event should commit together. If writing the event fails, the transaction should leave the previous state intact. That gives us a concrete test for the next version.</p>
+<h2>A test worth keeping</h2>
+<p>Run both approval orders on separate sample lockboxes. Expect both to unlock. Replay the recorded events for each and check that the two histories preserve their different first actors. Repeat an approval and check that the number of accepted events stays at two.</p>
+<p>This is a design review of the in-memory prototype. The durable event log and replay test are proposed work.</p>
+</article></main></html>
