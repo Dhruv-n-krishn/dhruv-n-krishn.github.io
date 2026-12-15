@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which draft did I approve? · Dhruv Krishn</title><link rel="stylesheet" href="style.css">
+<nav><a href="./"><b>DK /</b> Dhruv Krishn</a><a href="./#notes">All writing</a></nav>
+<main><article><small>AI AGENTS / 15 DEC 2026</small>
+<h1>Which draft did I approve?</h1>
+<p>I ask a coding assistant to draft release notes. I read the draft and approve it. Then the assistant adds one more line before publishing. Does my approval cover that line?</p>
+<p>For a typo, I might let it slide. For a sentence promising that an update fixes a security issue, I’d want another look. How would the software know which change I cared about?</p>
+<h2>What the approval should cover</h2>
+<p>For a first prototype, I’d keep the rule simple. Let the assistant read a sample changelog and save drafts locally. When it asks to publish, show me the repository, release tag, audience and exact text together.</p>
+<p>On approval, the gateway would record the reviewer’s identity and a digest of those details. Think of the digest as a short fingerprint of the request. Change the audience from private to public and the fingerprint changes, even if every word stays the same.</p>
+<p>Just before publishing, the gateway would check the request against the approved fingerprint. A mismatch would send the draft back for review. A match would let the gateway use the approval once. The gateway would still need a reliable way to identify the reviewer.</p>
+<h2>How I’d test it</h2>
+<p>I’d start with a mock publisher that counts how often it receives a release. Saving a draft should leave the count at zero. Editing an approved title should also leave it at zero until someone reviews the new version. Sending the same approved request twice should increase the count only once.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">MCP tools specification</a> discusses giving people control over tool calls. The fingerprint and single-use approval are design ideas I’d like to test. I haven’t built the gateway yet.</p>
+</article></main></html>
